@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0F3C63"/><text x="32" y="46" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-style="italic" fill="#F9F8F4">C</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>FC · Família Camozzato</title>
+  <rect width="64" height="64" rx="12" fill="#0F3C63"/>
+  <g fill="#F9F8F4">
+    <path d="M9 10h26v10h-4l-2-5H19v12h6l2-3h3v10h-3l-2-3h-6v13l4 2v3H9v-3l4-2V15l-4-2z"/>
+    <path d="M55 20v12h-4c-1-6-4-9-9-9-7 0-11 6-11 14s4 14 11 14c4 0 8-2 11-6l3 3c-4 5-9 8-15 8-11 0-18-8-18-19 0-10 7-18 18-18 4 0 7 1 10 3l1-2z"/>
+  </g>
+</svg>
