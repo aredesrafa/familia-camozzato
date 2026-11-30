@@ -123,7 +123,7 @@ content:
     format: yaml
     filename:
       template: "{primary}.yml"
-      field: create
+      field: false
     view:
       fields: [titulo, ordem]
       primary: titulo
