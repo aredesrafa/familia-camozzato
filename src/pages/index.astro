@@ -6,6 +6,7 @@ import Timeline from '../components/Timeline.astro';
 import StoryCard from '../components/StoryCard.astro';
 import home from '../data/home.json';
 import LivroDownloads from '../components/LivroDownloads.astro';
+import { carregarArvore } from '../arvore';
 import { porData } from '../lib';
 
 const marcos = (await getCollection('marcos', (m) => m.data.home)).sort(porData);
@@ -13,6 +14,14 @@ const nucleos = (await getCollection('nucleos')).sort((a, b) => a.data.ordem - b
 const historias = (await getCollection('historias', (h) => h.data.destaque))
   .sort((a, b) => a.data.ordem - b.data.ordem)
   .slice(0, 3);
+const { pessoas } = await carregarArvore();
+const numeros = [
+  ...home.numeros,
+  {
+    valor: pessoas.length,
+    rotulo: pessoas.length === 1 ? 'pessoa na árvore genealógica' : 'pessoas na árvore genealógica',
+  },
+];
 
 const rotas = [
   {
@@ -70,7 +79,7 @@ const rotas = [
         <TreePreview />
       </div>
       <div class="stats">
-        {home.numeros.map((n) => (
+        {numeros.map((n) => (
           <div class="stat"><b>{n.valor}</b><span>{n.rotulo}</span></div>
         ))}
       </div>
@@ -157,7 +166,7 @@ const rotas = [
   @media (min-width: 980px) { .tree-band { grid-template-columns: .8fr 1.45fr; gap: 48px; align-items: center; } }
   .tree-band .lead { margin: 16px 0 18px; }
   .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 28px; margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); }
-  @media (min-width: 600px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 600px) { .stats { grid-template-columns: repeat(3, 1fr); } }
   .stat b { display: block; font-weight: 400; font-size: 30px; color: var(--navy); line-height: 1.1; }
   .stat span { font-size: 14px; color: var(--ink-mute); line-height: 1.35; display: block; margin-top: 4px; }
 
